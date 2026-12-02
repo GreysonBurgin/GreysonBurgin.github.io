@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A deliberately frustrating phone number interface by Greyson Burgin.">
+  <title>Just One Number — Phone Verification</title>
+  <!-- Part 1: AI-assisted vanilla HTML and CSS. JavaScript will be written by the student. -->
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #172b3a; background: #f0f4f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+    header, footer { width: min(100% - 48px, 1100px); margin-inline: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 28px; border-bottom: 1px solid #cbd5dd; }
+    .brand { font-size: 1.125rem; font-weight: 700; letter-spacing: -.04em; }
+    .brand span { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 8px; border-radius: 9px; background: #174c3e; color: white; }
+    .header-note, footer { font-size: .875rem; color: #526574; }
+    main { flex: 1; width: min(100% - 40px, 520px); margin: 72px auto; }
+    .eyebrow { color: #346354; text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; font-weight: 700; margin: 0 0 16px; }
+    h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1.06; letter-spacing: -.055em; margin: 0 0 20px; }
+    .intro { color: #526574; font-size: 1.125rem; line-height: 1.6; margin: 0 0 32px; max-width: 420px; }
+    .card { background: white; border: 1px solid #ccd6de; border-radius: 18px; padding: 32px; box-shadow: 0 12px 30px #172b3a08; }
+    label { display: block; font-weight: 700; margin-bottom: 12px; }
+    .phone-field { display: flex; align-items: center; border: 1px solid #899ba9; border-radius: 8px; overflow: hidden; }
+    .prefix { padding: 16px; border-right: 1px solid #ccd6de; color: #526574; }
+    input { min-width: 0; width: 100%; padding: 16px; border: 0; font: inherit; font-size: 1.125rem; color: #172b3a; background: white; }
+    input::placeholder { color: #667784; opacity: 1; }
+    .phone-field:focus-within { outline: 3px solid #246e59; outline-offset: 3px; }
+    input:focus { outline: none; }
+    .hint { font-size: .875rem; color: #526574; line-height: 1.5; margin: 12px 0 24px; }
+    button { width: 100%; padding: 16px; border: 0; border-radius: 8px; background: #174c3e; color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #103b30; }
+    button:focus-visible { outline: 3px solid #246e59; outline-offset: 4px; }
+    .reassurance { text-align: center; font-size: .875rem; color: #526574; margin: 24px 0 0; }
+    .preview-note { margin-top: 24px; padding-top: 18px; border-top: 1px solid #dce3e9; color: #526574; font-size: .875rem; line-height: 1.5; }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding-block: 24px; border-top: 1px solid #cbd5dd; line-height: 1.5; }
+    [hidden] { display: none !important; }
+    @media (max-width: 480px) {
+      header, footer { width: calc(100% - 40px); }
+      header { padding-block: 20px; }
+      .header-note { max-width: 90px; text-align: right; }
+      main { margin-block: 48px; }
+      .card { padding: 24px 20px; }
+      input { padding-inline: 12px; }
+      footer { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span aria-hidden="true">J</span>just one number.</div>
+    <span class="header-note">A simple verification</span>
+  </header>
+  <main>
+    <p class="eyebrow">Let’s get you connected</p>
+    <h1>Your number.<br>Nothing complicated.</h1>
+    <p class="intro">Just enter your phone number below. We’ll take care of the rest.</p>
+    <section class="card" aria-label="Phone number entry">
+      <label for="phone-number">Phone number</label>
+      <div class="phone-field">
+        <span class="prefix" aria-hidden="true">+1</span>
+        <input id="phone-number" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(555) 012-3456" aria-describedby="phone-hint">
+      </div>
+      <p class="hint" id="phone-hint">Enter a fictional 10-digit US phone number. Country code: +1.</p>
+      <button id="continue-button" type="button" aria-describedby="preview-note">Continue</button>
+      <p id="save-status" role="status" hidden>✓ Saved!</p>
+      <p class="reassurance">You’re almost done. Probably.</p>
+      <p class="preview-note" id="preview-note">HTML/CSS preview: the phone field is editable. Continue and the game stages will work after the JavaScript is added.</p>
+    </section>
+    <!-- Future student-written interactions: saved state, digit Plinko, incorrect confirmation, digit guessing. -->
+  </main>
+  <footer><span>Greyson Burgin · A deliberately bad interface</span><span>Final project / HTML + CSS prototype</span></footer>
+</body>
+</html>
