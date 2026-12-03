@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tacos Sideways: a deliberately frustrating phone number interface by Greyson Burgin.">
-  <title>Tacos Sideways — Order confirmed</title>
+  <title>Tacos Sideways — Your order</title>
   <!-- AI-assisted HTML/CSS for Part 1, based on Greyson's WA14 sketches.
        This is a static state preview. All JavaScript for Part 2 is student-written.
        Preview links use URL fragments and CSS; they do not process phone numbers. -->
@@ -106,6 +106,38 @@
       .actions { flex-direction:column; }
       footer { margin-inline:20px; flex-direction:column; gap:6px; }
     }
+  /* Opening screen */
+  #entry { display:none; }
+  #order { display:block; }
+  main:has(.screen:target) #order { display:none; }
+  main:has(#order:target) #order { display:block; }
+  .preview { display:none; }
+  .order-items { list-style:none; margin:0; padding:0 0 20px; border-bottom:1px dashed #aab6a5; }
+  .order-line { display:flex; justify-content:space-between; gap:20px; padding:12px 0; line-height:1.5; }
+  .order-line span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .order-tax { color:var(--muted); font-size:.875rem; }
+  .order-total { font-size:1.25rem; font-weight:bold; }
+  #order .cta .button { display:flex; width:100%; margin-top:24px; }
+  @keyframes opening-in { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes opening-tip { 0%,100% { transform:rotate(-7deg); } 40% { transform:rotate(-90deg) translateX(-8px); } }
+  @keyframes opening-draw { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  @keyframes opening-print { from { opacity:0; transform:translateY(-40px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes opening-cta { from { opacity:0; visibility:hidden; } to { opacity:1; visibility:visible; } }
+  .brand { animation:opening-in .5s both; }
+  .brand em { animation:opening-tip .9s .5s both; }
+  .stripe { transform-origin:left; animation:opening-draw .6s 1.1s both; }
+  #order .ticket { animation:opening-print .7s 1.6s both; }
+  #order .line { animation:opening-in .3s both; }
+  #order .receipt { animation-delay:2.1s; }
+  #order .order-items li:nth-child(1) { animation-delay:2.4s; }
+  #order .order-items li:nth-child(2) { animation-delay:2.7s; }
+  #order .order-items li:nth-child(3) { animation-delay:3s; }
+  #order .order-tax { animation-delay:3.3s; }
+  #order .order-total { animation-delay:3.6s; }
+  #order .cta { animation:opening-cta .5s 4s both; }
+  @media (prefers-reduced-motion:reduce) {
+  .brand, .brand em, .stripe, #order .ticket, #order .line, #order .cta { animation:none; }
+  }
   </style>
 </head>
 <body>
@@ -117,6 +149,20 @@
     <nav aria-label="Preview screens"><a href="#entry">Entry</a><a href="#saved">Saved</a><a href="#glitch">Glitch</a><a href="#plinko">Plinko</a><a href="#confirm">Confirm</a><a href="#guess">Guess</a><a href="#complete">Complete</a></nav>
   </aside>
   <main id="main">
+    <section class="screen" id="order" aria-labelledby="order-heading">
+    <div class="order-heading"><p class="eyebrow">Your order</p><h1 id="order-heading">Almost taco time.</h1></div>
+    <div class="ticket">
+    <div class="receipt line"><p>ORDER<br><strong>#0427</strong></p><p class="pickup"><strong>10 minutes</strong><span>Estimated pickup</span></p></div>
+    <ul class="order-items" aria-label="Order items">
+    <li class="order-line line"><span>2 al pastor tacos</span><span>$9.00</span></li>
+    <li class="order-line line"><span>1 carnitas taco</span><span>$4.75</span></li>
+    <li class="order-line line"><span>Chips and guac</span><span>$6.50</span></li>
+    </ul>
+    <div class="order-line order-tax line"><span>Tax</span><span>$1.82</span></div>
+    <div class="order-line order-total line"><span>Total</span><span>$22.07</span></div>
+    <div class="cta"><a class="button" href="#entry">Complete order</a><p class="thank-you">Fresh in ten.</p></div>
+    </div>
+</section>
     <section class="screen" id="entry" aria-labelledby="entry-heading">
       <div class="order-heading"><p class="eyebrow">Order confirmed</p><h1 id="entry-heading">Thank you for<br>your order!</h1><p class="lead">The kitchen’s on it. Your tacos will be ready soon.</p></div>
       <div class="ticket">
