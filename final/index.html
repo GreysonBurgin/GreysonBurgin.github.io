@@ -136,12 +136,12 @@
     </section>
     <section class="screen" id="plinko" aria-labelledby="plinko-heading">
       <div class="order-heading"><p class="eyebrow">A small additional step</p><h2 id="plinko-heading">Verification board.</h2><p class="lead">Please confirm your number. Gravity will help.</p></div>
-      <div class="ticket"><div class="board-head"><div class="queue" aria-label="Sample queued digits: 3, 0, 3, 5, 5"><span>3</span><span>0</span><span>3</span><span>5</span><span>5</span></div><button class="small-button" type="button" aria-describedby="board-note">DEL</button></div>
-        <div class="board" role="img" aria-label="Static Plinko board with staggered pegs and a digit ball above numbered landing slots"><span class="ball">5</span></div><div class="slots" aria-label="Landing slots zero through nine"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
+      <div class="ticket"><div class="board-head"><div class="queue" role="group" aria-label="Sample queued digits: 3, 0, 3, 5, 5"><span>3</span><span>0</span><span>3</span><span>5</span><span>5</span></div><button class="small-button" type="button" aria-describedby="board-note">DEL</button></div>
+        <div class="board" role="img" aria-label="Static Plinko board with staggered pegs and a digit ball above numbered landing slots"><span class="ball">5</span></div><div class="slots" role="group" aria-label="Landing slots zero through nine"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
         <label class="position-label" for="drop-position">Drop position</label><input id="drop-position" type="range" min="0" max="100" value="45" aria-describedby="board-note">
         <p class="hint" id="board-note">Layout preview: the slider moves, but dropping, deleting, and assigning digits await handwritten JavaScript.</p>
         <button class="button" id="drop-digit" type="button" aria-describedby="board-note">Drop digit</button>
-        <div class="result" aria-label="Ten empty phone number slots"><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span></div>
+        <div class="result" role="group" aria-label="Ten empty phone number slots"><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span></div>
         <div class="actions"><a class="button secondary" href="#confirm">Preview confirmation</a></div>
       </div>
     </section>
