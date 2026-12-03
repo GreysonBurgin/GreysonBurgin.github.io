@@ -123,12 +123,13 @@
         <div class="receipt"><p>YOUR ORDER<br><strong>#0427</strong></p><p class="pickup"><strong>10 minutes</strong><span>Estimated pickup</span></p></div>
         <label class="field-label" for="phone-number">Get a text when it’s ready.</label>
         <input class="phone" id="phone-number" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(303) 555-0142">
-        <div class="actions"><a class="button" href="#saved">Preview saved state</a></div><p class="thank-you">Thank you!</p>
+        <p class="hint" id="phone-message" role="alert"></p>
+        <div class="actions"><button class="button" id="save-number" type="button">Text me when it’s ready</button></div><p class="thank-you">Thank you!</p>
       </div><p class="footnote">Fresh tacos. One little phone number. What could go wrong?</p>
     </section>
     <section class="screen" id="saved" aria-labelledby="saved-heading">
       <div class="order-heading"><p class="eyebrow">Order #0427 · Pickup in 10 minutes</p><h2 id="saved-heading">Thank you for<br>your order!</h2><p class="lead">We’ve got your number. You’re all set.</p></div>
-      <div class="ticket"><p class="field-label">Your phone number</p><div class="saved-field"><p class="number">(303) 555-0142</p><p class="saved-label">✓ Saved!</p></div><p class="thank-you">Now, back to thinking about tacos.</p><div class="actions"><a class="button secondary" href="#glitch">Preview the glitch</a></div></div>
+      <div class="ticket"><p class="field-label">Your phone number</p><div class="saved-field"><p class="number" id="saved-number">(303) 555-0142</p><p class="saved-label">✓ Saved!</p></div><p class="thank-you">Now, back to thinking about tacos.</p><div class="actions"><a class="button secondary" href="#glitch">Preview the glitch</a></div></div>
     </section>
     <section class="screen" id="glitch" aria-labelledby="glitch-heading">
       <div class="order-heading"><p class="eyebrow">Order #0427</p><h2 id="glitch-heading">Thank you for<br>your order!</h2><p class="lead">Everything is completely under control.</p></div>
