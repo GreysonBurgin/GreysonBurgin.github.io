@@ -1,6 +1,4 @@
-// Tacos Sideways - final project
-
-// Step 1: format the phone number while it is typed
+// : format the phone number while it is typed
 
 const phoneInput = document.querySelector("#phone-number");
 
@@ -13,11 +11,9 @@ function formatPhone(text) {
       digits = digits + character;
     }
   }
-
   if (digits.length > 6) {
     return "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
   }
-
   if (digits.length > 3) {
     return "(" + digits.slice(0, 3) + ") " + digits.slice(3);
   }
@@ -28,12 +24,12 @@ function formatPhone(text) {
 
   return "";
 }
-
 phoneInput.addEventListener("input", function () {
   phoneInput.value = formatPhone(phoneInput.value);
 });
 
-// Step 2: save the number and show it on the Saved screen
+// save the number and show it on the Saved screen
+//looked this up 
 
 const saveButton = document.querySelector("#save-number");
 const phoneMessage = document.querySelector("#phone-message");
