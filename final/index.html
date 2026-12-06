@@ -115,6 +115,8 @@
       main { width:calc(100% - 20px); }
       #recovery .ticket { padding-inline:6px; }
       .recovery-row { gap:4px; }
+      /* [AI-Assisted] Keep all seven tiles inside the card on 320px screens. */
+      .tile { width:34px; flex-basis:34px; }
     }
     @keyframes opening-in { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
     @keyframes opening-tip { 0%,100% { transform:rotate(-7deg); } 40% { transform:rotate(-90deg) translateX(-8px); } }
