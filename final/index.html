@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Tacos Sideways: a deliberately frustrating phone number interface by Greyson Burgin.">
   <title>Tacos Sideways — Your order</title>
-  <!-- AI-assisted HTML/CSS for Part 1, based on Greyson's WA14 sketches.
-       This is a static state preview. All JavaScript for Part 2 is student-written.
-       Preview links use URL fragments and CSS; they do not process phone numbers. -->
+  <!-- AI-assisted HTML/CSS. All application JavaScript is handwritten by Greyson.
+       Fragment links provide CSS-only previews of the recovery flow. -->
   <style>
-    :root { color-scheme: light; --ink:#183e32; --paper:#fffcf5; --muted:#58645b; --line:#d8ded4; --orange:#a43d19; --soft:#edf2e9; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--paper); }
+    :root { color-scheme:light; --ink:#183e32; --paper:#fffcf5; --muted:#58645b; --line:#d8ded4; --orange:#a43d19; --soft:#edf2e9; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--paper); }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; }
     a { color:inherit; text-underline-offset:4px; }
@@ -23,28 +22,26 @@
     .brand em { display:inline-block; color:var(--orange); transform:rotate(-7deg); }
     .masthead p { font-size:.875rem; margin:0; }
     .stripe { height:9px; background:repeating-linear-gradient(90deg,var(--ink) 0 20px,transparent 20px 40px); border-block:1px solid var(--ink); }
-    .preview { background:var(--soft); border-bottom:1px solid var(--line); padding:12px 24px; text-align:center; font-size:.875rem; line-height:1.5; }
-    .preview p { margin:0 0 6px; }
+    .preview { background:var(--soft); border-bottom:1px solid var(--line); padding:12px 16px; text-align:center; font-size:.875rem; line-height:1.5; }
     .preview nav { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px; }
     .preview a { padding:6px 10px; border-radius:4px; }
     .preview a:hover { background:#dae4d6; }
     main { width:min(100% - 40px,720px); margin:48px auto 64px; }
     .screen { display:none; scroll-margin-top:24px; }
-    #entry { display:block; }
-    main:has(.screen:target) #entry { display:none; }
-    main .screen:target { display:block; }
-    main:has(#entry:target) #entry { display:block; }
+    #order { display:block; }
+    main:has(.screen:target) #order { display:none; }
+    main .screen:target, main:has(#order:target) #order { display:block; }
     .order-heading { text-align:center; margin-bottom:32px; }
     .eyebrow { text-transform:uppercase; letter-spacing:.14em; font-size:.75rem; font-weight:bold; margin:0 0 16px; }
     h1,h2 { font-family:Georgia,'Times New Roman',serif; font-weight:normal; letter-spacing:-.055em; line-height:1.06; margin:0 0 18px; font-size:clamp(2.35rem,6vw,3.75rem); }
     .lead { color:var(--muted); line-height:1.6; margin:0 auto; max-width:460px; }
-    .ticket { background:#fff; border:1px solid var(--line); border-radius:6px; box-shadow:0 12px 32px #183e3208; padding:32px; }
+    .ticket { background:white; border:1px solid var(--line); border-radius:6px; box-shadow:0 12px 32px #183e3208; padding:32px; }
     .receipt { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:24px; margin-bottom:28px; border-bottom:1px dashed #aab6a5; }
     .receipt p { margin:0; font-size:.875rem; line-height:1.6; }
     .receipt strong { font-size:1.125rem; }
     .pickup { text-align:right; }
     .pickup span { display:block; color:var(--muted); font-size:.875rem; }
-    .field-label { display:block; font-size:1.125rem; font-weight:bold; margin-bottom:10px; }
+    .field-label { display:block; font-size:1.125rem; font-weight:bold; margin:0 0 10px; }
     .hint { font-size:.875rem; color:var(--muted); line-height:1.5; margin:8px 0 20px; }
     .phone { width:100%; min-width:0; border:1px solid #879783; border-radius:4px; padding:20px 16px; background:var(--paper); color:var(--ink); font-size:clamp(1.3rem,4.5vw,2rem); font-variant-numeric:tabular-nums; letter-spacing:.025em; }
     .phone::placeholder { color:#64715f; opacity:1; }
@@ -60,84 +57,85 @@
     .number { display:block; font-size:clamp(1.3rem,4.5vw,2rem); font-variant-numeric:tabular-nums; letter-spacing:.025em; text-align:center; margin:0; }
     .saved-label { text-align:right; color:#315e2c; font-weight:bold; margin:16px 0 0; }
     .stamp { width:56px; height:56px; display:grid; place-items:center; border:1px solid #8ca683; border-radius:50%; margin:0 auto 20px; font-size:1.5rem; background:var(--soft); }
-    .glitch-field { height:200px; border:1px solid #b57a59; background:#fff5ed; position:relative; border-radius:4px; margin-bottom:32px; }
+    .glitch-field { height:200px; border:1px solid #b57a59; background:#fff5ed; position:relative; border-radius:4px; margin-bottom:24px; }
     .scattered { font-size:1.75rem; position:absolute; font-family:Georgia,serif; }
     .scattered:nth-child(1) { top:18px; left:8%; transform:rotate(-6deg); }
     .scattered:nth-child(2) { top:45px; left:48%; transform:rotate(24deg); }
     .scattered:nth-child(3) { top:25px; left:80%; }
     .scattered:nth-child(4) { top:110px; left:20%; transform:rotate(-25deg); }
-    .scattered:nth-child(5) { top:150px; left:60%; }
-    .scattered:nth-child(6) { top:185px; left:86%; transform:rotate(30deg); }
-    .unsaved { position:absolute; right:20px; bottom:20px; color:var(--orange); }
+    .scattered:nth-child(5) { top:135px; left:56%; }
+    .scattered:nth-child(6) { top:94px; left:82%; transform:rotate(30deg); }
+    .unsaved { position:absolute; right:16px; bottom:16px; color:var(--orange); }
     .notice { border-left:3px solid var(--orange); padding:12px 16px; background:#fff5ed; line-height:1.5; margin:24px 0 0; }
     .notice strong { display:block; }
-    .board-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
-    .queue { display:flex; gap:6px; }
-    .queue span { display:grid; place-items:center; width:30px; height:30px; background:var(--soft); border:1px solid #aab6a5; border-radius:50%; font-size:.875rem; }
-    .small-button { border:1px dashed #879783; border-radius:4px; background:white; padding:10px 14px; min-height:44px; color:var(--ink); cursor:pointer; }
-    .board { position:relative; height:310px; border:1px solid #879783; border-radius:8px 8px 20px 20px; overflow:hidden; background-color:var(--paper); background-image:radial-gradient(circle,#7b8d71 2px,transparent 3px),radial-gradient(circle,#7b8d71 2px,transparent 3px); background-size:12.5% 60px; background-position:0 45px,6.25% 75px; }
-    .ball { position:absolute; top:30px; left:42%; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--orange); color:white; box-shadow:0 3px 0 #6f260f; font-weight:bold; }
-    .slots { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); }
-    .slots span { text-align:center; padding:12px 0; border-right:1px solid #c2cdbb; background:var(--soft); font-size:1rem; }
-    .slots span:last-child { border-right:0; }
-    .position-label { display:block; font-size:.875rem; margin:20px 0 8px; }
-    input[type="range"] { width:100%; min-height:30px; accent-color:var(--ink); }
-    .result { display:flex; justify-content:center; gap:clamp(3px,1vw,8px); margin:20px 0; }
-    .result span { border:1px solid #879783; border-radius:3px; width:9%; max-width:42px; aspect-ratio:3/4; display:grid; place-items:center; font-size:1.125rem; }
-    .result span:nth-child(3), .result span:nth-child(6) { margin-right:8px; }
-    .number mark { color:var(--orange); background:#ffeadc; padding:2px 4px; border-bottom:2px solid var(--orange); }
-    fieldset { border:0; padding:0; margin:24px 0; min-width:0; }
-    legend { font-weight:bold; margin-bottom:16px; }
-    .digit-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px; }
-    .digit-cell { text-align:center; }
-    .digit-cell label { display:block; color:var(--muted); font-size:.75rem; margin-bottom:8px; }
-    .digit-cell input { width:100%; min-width:0; height:52px; border:1px solid #879783; border-radius:4px; background:var(--paper); color:var(--ink); text-align:center; font-size:1.25rem; padding:2px; }
-    .guess { display:block; color:var(--orange); font-weight:bold; margin-top:12px; }
+    /* Seven digits, with a wider break between the prefix and final four. */
+    #recovery .ticket { max-width:430px; margin-inline:auto; padding:24px; }
+    .recovery-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+    .attempt { margin:0; font-weight:bold; text-transform:uppercase; letter-spacing:.04em; text-shadow:1px 0 var(--orange), -2px 1px #3f7a4a55; }
+    .grading-label { color:var(--muted); font-size:.75rem; }
+    .grading-key { list-style:none; margin:0 0 16px; padding:12px; background:var(--soft); border-radius:4px; }
+    .grading-key li { display:flex; align-items:center; gap:7px; font-size:.75rem; line-height:1.5; }
+    .grading-key li + li { margin-top:4px; }
+    .swatch { width:14px; height:14px; flex-shrink:0; border-radius:3px; }
+    .swatch.gray { background:#6b706a; }
+    .swatch.yellow { background:#e3b341; }
+    .swatch.green { background:#3f7a4a; }
+    .recovered-area { display:flex; align-items:center; gap:10px; margin-bottom:16px; color:var(--muted); font-size:.75rem; line-height:1.5; }
+    .area-code { flex-shrink:0; background:var(--soft); border:1px solid #bccbb5; border-radius:4px; padding:6px 10px; font-size:1rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .recovery-grid { display:grid; gap:6px; width:max-content; max-width:100%; margin-inline:auto; }
+    .recovery-row { display:flex; gap:6px; padding:3px; border-radius:7px; }
+    .recovery-row.active { outline:2px solid var(--ink); }
+    .tile { width:38px; height:44px; flex:0 0 38px; padding:0; border:1px dashed var(--line); border-radius:4px; background:white; color:transparent; font-size:1.25rem; font-weight:bold; font-variant-numeric:tabular-nums; cursor:pointer; }
+    .tile:nth-child(3) { margin-right:6px; }
+    .tile.gray { background:#6b706a; color:white; border:1px solid #6b706a; }
+    .tile.yellow { background:#e3b341; color:#183e32; border:1px solid #e3b341; }
+    .tile.green { background:#3f7a4a; color:white; border:1px solid #3f7a4a; }
+    .tile:focus-visible { outline-offset:1px; }
+    #recovery-message { min-height:21px; margin:12px 0 20px; }
+    #submit-grade { width:100%; }
     footer { max-width:1056px; margin:0 auto; padding:24px 0; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; font-size:.875rem; color:var(--muted); }
+    .order-items { list-style:none; margin:0; padding:0 0 20px; border-bottom:1px dashed #aab6a5; }
+    .order-line { display:flex; justify-content:space-between; gap:20px; padding:12px 0; line-height:1.5; }
+    .order-line span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .order-tax { color:var(--muted); font-size:.875rem; }
+    .order-total { font-size:1.25rem; font-weight:bold; }
+    #order .cta .button { display:flex; width:100%; margin-top:24px; }
     @media (max-width:600px) {
       .masthead { padding:20px; gap:12px; }
       .brand { font-size:1.45rem; }
       .masthead p { max-width:100px; text-align:right; font-size:.75rem; }
       main { margin-top:32px; }
       .ticket { padding:24px 18px; }
+      #recovery .ticket { padding:18px 16px; }
       .receipt { padding-bottom:20px; margin-bottom:24px; }
-      .board { height:280px; }
-      .digit-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:20px 10px; }
       .actions { flex-direction:column; }
       footer { margin-inline:20px; flex-direction:column; gap:6px; }
     }
-  /* Opening screen */
-  #entry { display:none; }
-  #order { display:block; }
-  main:has(.screen:target) #order { display:none; }
-  main:has(#order:target) #order { display:block; }
-  .preview { display:none; }
-  .order-items { list-style:none; margin:0; padding:0 0 20px; border-bottom:1px dashed #aab6a5; }
-  .order-line { display:flex; justify-content:space-between; gap:20px; padding:12px 0; line-height:1.5; }
-  .order-line span:last-child { white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .order-tax { color:var(--muted); font-size:.875rem; }
-  .order-total { font-size:1.25rem; font-weight:bold; }
-  #order .cta .button { display:flex; width:100%; margin-top:24px; }
-  @keyframes opening-in { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes opening-tip { 0%,100% { transform:rotate(-7deg); } 40% { transform:rotate(-90deg) translateX(-8px); } }
-  @keyframes opening-draw { from { transform:scaleX(0); } to { transform:scaleX(1); } }
-  @keyframes opening-print { from { opacity:0; transform:translateY(-40px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes opening-cta { from { opacity:0; visibility:hidden; } to { opacity:1; visibility:visible; } }
-  .brand { animation:opening-in .5s both; }
-  .brand em { animation:opening-tip .9s .5s both; }
-  .stripe { transform-origin:left; animation:opening-draw .6s 1.1s both; }
-  #order .ticket { animation:opening-print .7s 1.6s both; }
-  #order .line { animation:opening-in .3s both; }
-  #order .receipt { animation-delay:2.1s; }
-  #order .order-items li:nth-child(1) { animation-delay:2.4s; }
-  #order .order-items li:nth-child(2) { animation-delay:2.7s; }
-  #order .order-items li:nth-child(3) { animation-delay:3s; }
-  #order .order-tax { animation-delay:3.3s; }
-  #order .order-total { animation-delay:3.6s; }
-  #order .cta { animation:opening-cta .5s 4s both; }
-  @media (prefers-reduced-motion:reduce) {
-  .brand, .brand em, .stripe, #order .ticket, #order .line, #order .cta { animation:none; }
-  }
+    @media (max-width:374px) {
+      main { width:calc(100% - 20px); }
+      #recovery .ticket { padding-inline:6px; }
+      .recovery-row { gap:4px; }
+    }
+    @keyframes opening-in { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes opening-tip { 0%,100% { transform:rotate(-7deg); } 40% { transform:rotate(-90deg) translateX(-8px); } }
+    @keyframes opening-draw { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    @keyframes opening-print { from { opacity:0; transform:translateY(-40px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes opening-cta { from { opacity:0; visibility:hidden; } to { opacity:1; visibility:visible; } }
+    .brand { animation:opening-in .5s both; }
+    .brand em { animation:opening-tip .9s .5s both; }
+    .stripe { transform-origin:left; animation:opening-draw .6s 1.1s both; }
+    #order .ticket { animation:opening-print .7s 1.6s both; }
+    #order .line { animation:opening-in .3s both; }
+    #order .receipt { animation-delay:2.1s; }
+    #order .order-items li:nth-child(1) { animation-delay:2.4s; }
+    #order .order-items li:nth-child(2) { animation-delay:2.7s; }
+    #order .order-items li:nth-child(3) { animation-delay:3s; }
+    #order .order-tax { animation-delay:3.3s; }
+    #order .order-total { animation-delay:3.6s; }
+    #order .cta { animation:opening-cta .5s 4s both; }
+    @media (prefers-reduced-motion:reduce) {
+      .brand, .brand em, .stripe, #order .ticket, #order .line, #order .cta { animation:none; }
+    }
   </style>
 </head>
 <body>
@@ -145,73 +143,131 @@
   <header class="masthead"><a class="brand" href="#entry">Tacos <em>Sideways</em></a><p>Delicious tacos.<br>Just add your number.</p></header>
   <div class="stripe" aria-hidden="true"></div>
   <aside class="preview" aria-label="Prototype navigation">
-    <p><strong>HTML/CSS design preview.</strong> Sample states only. No number is saved and no text is sent.</p>
-    <nav aria-label="Preview screens"><a href="#entry">Entry</a><a href="#saved">Saved</a><a href="#glitch">Glitch</a><a href="#plinko">Plinko</a><a href="#confirm">Confirm</a><a href="#guess">Guess</a><a href="#complete">Complete</a></nav>
+    <nav aria-label="Preview screens"><a href="#entry">Entry</a><a href="#saved">Saved</a><a href="#glitch">Glitch</a><a href="#recovery">Recovery</a><a href="#confirm">Confirm</a><a href="#complete">Complete</a></nav>
   </aside>
   <main id="main">
     <section class="screen" id="order" aria-labelledby="order-heading">
-    <div class="order-heading"><p class="eyebrow">Your order</p><h1 id="order-heading">Almost taco time.</h1></div>
-    <div class="ticket">
-    <div class="receipt line"><p>ORDER<br><strong>#0427</strong></p><p class="pickup"><strong>10 minutes</strong><span>Estimated pickup</span></p></div>
-    <ul class="order-items" aria-label="Order items">
-    <li class="order-line line"><span>2 al pastor tacos</span><span>$9.00</span></li>
-    <li class="order-line line"><span>1 carnitas taco</span><span>$4.75</span></li>
-    <li class="order-line line"><span>Chips and guac</span><span>$6.50</span></li>
-    </ul>
-    <div class="order-line order-tax line"><span>Tax</span><span>$1.82</span></div>
-    <div class="order-line order-total line"><span>Total</span><span>$22.07</span></div>
-    <div class="cta"><a class="button" href="#entry">Complete order</a><p class="thank-you">Fresh in ten.</p></div>
-    </div>
-</section>
+      <div class="order-heading"><p class="eyebrow">Your order</p><h1 id="order-heading">Almost taco time.</h1></div>
+      <div class="ticket">
+        <div class="receipt line"><p>ORDER<br><strong>#0427</strong></p><p class="pickup"><strong>10 minutes</strong><span>Estimated pickup</span></p></div>
+        <ul class="order-items" aria-label="Order items">
+          <li class="order-line line"><span>2 al pastor tacos</span><span>$9.00</span></li>
+          <li class="order-line line"><span>1 carnitas taco</span><span>$4.75</span></li>
+          <li class="order-line line"><span>Chips and guac</span><span>$6.50</span></li>
+        </ul>
+        <div class="order-line order-tax line"><span>Tax</span><span>$1.82</span></div>
+        <div class="order-line order-total line"><span>Total</span><span>$22.07</span></div>
+        <div class="cta"><a class="button" href="#entry">Complete order</a><p class="thank-you">Fresh in ten.</p></div>
+      </div>
+    </section>
     <section class="screen" id="entry" aria-labelledby="entry-heading">
       <div class="order-heading"><p class="eyebrow">Order confirmed</p><h1 id="entry-heading">Thank you for<br>your order!</h1><p class="lead">The kitchen’s on it. Your tacos will be ready soon.</p></div>
       <div class="ticket">
         <div class="receipt"><p>YOUR ORDER<br><strong>#0427</strong></p><p class="pickup"><strong>10 minutes</strong><span>Estimated pickup</span></p></div>
         <label class="field-label" for="phone-number">Get a text when it’s ready.</label>
-        <input class="phone" id="phone-number" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(303) 555-0142">
+        <input class="phone" id="phone-number" name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="(303) 555-0142" aria-describedby="phone-message">
         <p class="hint" id="phone-message" role="alert"></p>
         <div class="actions"><button class="button" id="save-number" type="button">Text me when it’s ready</button></div><p class="thank-you">Thank you!</p>
       </div><p class="footnote">Fresh tacos. One little phone number. What could go wrong?</p>
     </section>
     <section class="screen" id="saved" aria-labelledby="saved-heading">
       <div class="order-heading"><p class="eyebrow">Order #0427 · Pickup in 10 minutes</p><h2 id="saved-heading">Thank you for<br>your order!</h2><p class="lead">We’ve got your number. You’re all set.</p></div>
-      <div class="ticket"><p class="field-label">Your phone number</p><div class="saved-field"><p class="number" id="saved-number">(303) 555-0142</p><p class="saved-label">✓ Saved!</p></div><p class="thank-you">Now, back to thinking about tacos.</p><div class="actions"><a class="button secondary" href="#glitch">Preview the glitch</a></div></div>
+      <div class="ticket"><p class="field-label">Your phone number</p><div class="saved-field"><p class="number" id="saved-number">(303) 555-0142</p><p class="saved-label">✓ Saved!</p></div><p class="thank-you">Now, back to thinking about tacos.</p></div>
     </section>
     <section class="screen" id="glitch" aria-labelledby="glitch-heading">
       <div class="order-heading"><p class="eyebrow">Order #0427</p><h2 id="glitch-heading">Thank you for<br>your order!</h2><p class="lead">Everything is completely under control.</p></div>
-      <div class="ticket"><div class="glitch-field" role="img" aria-label="The saved phone number has broken apart, scattering its digits."><span class="scattered">(303)</span><span class="scattered">555</span><span class="scattered">0</span><span class="scattered">1</span><span class="scattered">4</span><span class="scattered">2</span><s class="unsaved">✓ Saved!</s></div><p class="notice"><strong>Additional verification required.</strong>Some of your digits appear to have come loose.</p><div class="actions"><a class="button" href="#plinko">Preview verification board</a></div></div>
+      <div class="ticket">
+        <div class="glitch-field" role="img" aria-label="The saved phone number has broken apart, scattering its digits."><span class="scattered">(303)</span><span class="scattered">555</span><span class="scattered">0</span><span class="scattered">1</span><span class="scattered">4</span><span class="scattered">2</span><s class="unsaved">✓ Saved!</s></div>
+        <p class="notice"><strong>Additional verification required.</strong>Some of your digits appear to have come loose.</p>
+        <div class="actions"><button class="button" id="start-recovery" type="button">Begin number recovery</button></div>
+      </div>
     </section>
-    <section class="screen" id="plinko" aria-labelledby="plinko-heading">
-      <div class="order-heading"><p class="eyebrow">A small additional step</p><h2 id="plinko-heading">Verification board.</h2><p class="lead">Please confirm your number. Gravity will help.</p></div>
-      <div class="ticket"><div class="board-head"><div class="queue" role="group" aria-label="Sample queued digits: 3, 0, 3, 5, 5"><span>3</span><span>0</span><span>3</span><span>5</span><span>5</span></div><button class="small-button" type="button" aria-describedby="board-note">DEL</button></div>
-        <div class="board" role="img" aria-label="Static Plinko board with staggered pegs and a digit ball above numbered landing slots"><span class="ball">5</span></div><div class="slots" role="group" aria-label="Landing slots zero through nine"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></div>
-        <label class="position-label" for="drop-position">Drop position</label><input id="drop-position" type="range" min="0" max="100" value="45" aria-describedby="board-note">
-        <p class="hint" id="board-note">Layout preview: the slider moves, but dropping, deleting, and assigning digits await handwritten JavaScript.</p>
-        <button class="button" id="drop-digit" type="button" aria-describedby="board-note">Drop digit</button>
-        <div class="result" role="group" aria-label="Ten empty phone number slots"><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span><span>–</span></div>
-        <div class="actions"><a class="button secondary" href="#confirm">Preview confirmation</a></div>
+    <section class="screen" id="recovery" aria-labelledby="recovery-heading">
+      <div class="order-heading"><h2 id="recovery-heading">Reverse Wordle</h2><p class="lead">Initiating number recovery…</p></div>
+      <div class="ticket">
+        <div class="recovery-head"><p class="attempt" id="attempt-number">Attempt 41</p><span class="grading-label">Grade each guess</span></div>
+        <ul class="grading-key" aria-label="Grading key">
+          <li><span class="swatch gray" aria-hidden="true"></span>Not in your number</li>
+          <li><span class="swatch yellow" aria-hidden="true"></span>Right number, wrong place</li>
+          <li><span class="swatch green" aria-hidden="true"></span>Right number, right place</li>
+        </ul>
+        <div class="recovered-area"><span class="area-code" id="recovery-area-code" aria-label="Recovered area code, locked">(303)</span><span>Area code recovered. 7 digits to go.</span></div>
+        <div class="recovery-grid" id="recovery-grid" aria-label="Seven rows of seven digits to grade">
+          <div class="recovery-row active" role="group" aria-label="Guess row 1">
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+          </div>
+          <div class="recovery-row" role="group" aria-label="Guess row 2">
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+          </div>
+          <div class="recovery-row" role="group" aria-label="Guess row 3">
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+          </div>
+          <div class="recovery-row" role="group" aria-label="Guess row 4">
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+          </div>
+          <div class="recovery-row" role="group" aria-label="Guess row 5">
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+          </div>
+          <div class="recovery-row" role="group" aria-label="Guess row 6">
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+          </div>
+          <div class="recovery-row" role="group" aria-label="Guess row 7">
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+            <button class="tile" type="button">–</button>
+          </div>
+        </div>
+        <p class="hint" id="recovery-message" role="status"></p>
+        <button class="button" id="submit-grade" type="button">Submit grade</button>
       </div>
     </section>
     <section class="screen" id="confirm" aria-labelledby="confirm-heading">
       <div class="order-heading"><p class="eyebrow">One final check</p><h2 id="confirm-heading">Looks right.<br>Right?</h2><p class="lead">Please confirm this is your phone number.</p></div>
-      <div class="ticket"><p class="field-label">We’ll notify this number</p><div class="saved-field"><p class="number">(303) 555-01<mark>7</mark>2</p></div><p class="hint">Sample mismatch: one digit has changed.</p><div class="actions"><a class="button" href="#complete">Preview accepted state</a><a class="button secondary" href="#guess">Edit number</a></div></div>
-    </section>
-    <section class="screen" id="guess" aria-labelledby="guess-heading">
-      <div class="order-heading"><p class="eyebrow">Let’s be absolutely certain</p><h2 id="guess-heading">Meet us halfway.</h2><p class="lead">You enter a digit. We guess a digit. Surely we’ll agree eventually.</p></div>
-      <div class="ticket"><fieldset aria-describedby="guess-note"><legend>Your phone number, one digit at a time</legend><div class="digit-grid"><div class="digit-cell"><label for="digit-1">1</label><input id="digit-1" name="digit-1" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 1" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-2">2</label><input id="digit-2" name="digit-2" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 2" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-3">3</label><input id="digit-3" name="digit-3" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 3" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-4">4</label><input id="digit-4" name="digit-4" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 4" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-5">5</label><input id="digit-5" name="digit-5" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 5" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-6">6</label><input id="digit-6" name="digit-6" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 6" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-7">7</label><input id="digit-7" name="digit-7" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 7" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-8">8</label><input id="digit-8" name="digit-8" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 8" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-9">9</label><input id="digit-9" name="digit-9" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 9" placeholder="–"><span class="guess">?</span></div>
-<div class="digit-cell"><label for="digit-10">10</label><input id="digit-10" name="digit-10" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" aria-label="Phone digit 10" placeholder="–"><span class="guess">?</span></div></div></fieldset><p class="hint" id="guess-note">The question marks are sample guesses. Matching, retry feedback, and progress will be added with handwritten JavaScript.</p><p class="notice"><strong>0 of 10 digits agreed.</strong>We appreciate your extremely continued patience.</p><div class="actions"><a class="button" href="#complete">Preview completion</a></div></div>
+      <div class="ticket"><p class="field-label">We’ll notify this number</p><div class="saved-field"><p class="number" id="confirm-number">(303) 555-0142</p></div><div class="actions"><button class="button" id="confirm-yes" type="button">Looks right</button><button class="button secondary" id="confirm-edit" type="button">Edit number</button></div></div>
     </section>
     <section class="screen" id="complete" aria-labelledby="complete-heading">
       <div class="order-heading"><div class="stamp" aria-hidden="true">✓</div><p class="eyebrow">Verification complete</p><h2 id="complete-heading">That was easy.</h2><p class="lead">Your number is confirmed. Your tacos deserve this level of commitment.</p></div>
-      <div class="ticket"><div class="receipt"><p>YOUR ORDER<br><strong>#0427</strong></p><p class="pickup"><strong>10 minutes</strong><span>Estimated pickup</span></p></div><p class="field-label">Confirmed number</p><p class="number">(303) 555-0142</p><p class="thank-you">Thanks for hanging in there.</p><div class="actions"><a class="button secondary" href="#entry">Start preview again</a></div></div>
+      <div class="ticket"><p class="field-label">Confirmed number</p><p class="number" id="complete-number">(303) 555-0142</p><p class="thank-you">Thanks for hanging in there.</p></div>
     </section>
   </main>
   <footer><span>Tacos Sideways · Fictional restaurant</span><span>Greyson Burgin / Web / ATLAS 2200</span></footer>
