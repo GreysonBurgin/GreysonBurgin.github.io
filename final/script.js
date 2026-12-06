@@ -76,18 +76,35 @@ let currentRow = 0;      // which row is being graded (0 to 6)
 let greenDigits = [];    // green: this digit stays in this spot
 let yellowDigits = [];   // yellow: digits that can't go in this spot again
 let grayDigits = "";     // gray: digits that are never used again
+let mustUseDigits = "";  // yellow in the last row: these must be guessed again
 
 function randomDigit() {
   return String(Math.floor(Math.random() * 10));
 }
 
 function makeGuess() {
-  let guess = "";
+  let guess = ["", "", "", "", "", "", ""];
 
+  // 1. greens stay in their spot
   for (let i = 0; i < 7; i++) {
-    if (greenDigits[i] !== "") {
-      guess = guess + greenDigits[i];
-    } else {
+    guess[i] = greenDigits[i];
+  }
+
+  // 2. every yellow goes back in, in the first open spot where it hasn't been yellow
+  for (const digit of mustUseDigits) {
+    let placed = false;
+
+    for (let i = 0; i < 7; i++) {
+      if (placed === false && guess[i] === "" && !yellowDigits[i].includes(digit)) {
+        guess[i] = digit;
+        placed = true;
+      }
+    }
+  }
+
+  // 3. fill the open spots with random digits
+  for (let i = 0; i < 7; i++) {
+    if (guess[i] === "") {
       let digit = randomDigit();
       let tries = 0;
 
@@ -97,7 +114,7 @@ function makeGuess() {
         digit = randomDigit();
         tries = tries + 1;
       }
-      guess = guess + digit;
+      guess[i] = digit;
     }
   }
   return guess;
@@ -129,6 +146,7 @@ function startRecovery() {
   greenDigits = ["", "", "", "", "", "", ""];
   yellowDigits = ["", "", "", "", "", "", ""];
   grayDigits = "";
+  mustUseDigits = "";
 
   // clear the board
   for (const tile of tiles) {
@@ -173,6 +191,7 @@ const confirmNumber = document.querySelector("#confirm-number");
 submitButton.addEventListener("click", function () {
   const rowTiles = rows[currentRow].querySelectorAll(".tile");
   let greenCount = 0;
+  mustUseDigits = "";
 
   for (let i = 0; i < 7; i++) {
     const digit = rowTiles[i].textContent;
@@ -182,6 +201,7 @@ submitButton.addEventListener("click", function () {
       greenCount = greenCount + 1;
     } else if (rowTiles[i].classList.contains("yellow")) {
       yellowDigits[i] = yellowDigits[i] + digit;
+      mustUseDigits = mustUseDigits + digit;
     } else {
       grayDigits = grayDigits + digit;
     }
