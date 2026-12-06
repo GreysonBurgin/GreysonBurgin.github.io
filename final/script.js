@@ -44,5 +44,20 @@ saveButton.addEventListener("click", function () {
     savedNumber = phoneInput.value;
     savedDisplay.textContent = savedNumber;
     location.hash = "#saved";
+    setTimeout(showGlitch, 3000);
   }
 });
+
+// after a few seconds, break the saved number apart on the Glitch screen
+
+const scatteredPieces = document.querySelectorAll(".scattered");
+
+function showGlitch() {
+  scatteredPieces[0].textContent = savedNumber.slice(0, 5);
+  scatteredPieces[1].textContent = savedNumber.slice(6, 9);
+  scatteredPieces[2].textContent = savedNumber.slice(10, 11);
+  scatteredPieces[3].textContent = savedNumber.slice(11, 12);
+  scatteredPieces[4].textContent = savedNumber.slice(12, 13);
+  scatteredPieces[5].textContent = savedNumber.slice(13, 14);
+  location.hash = "#glitch";
+}
