@@ -41,6 +41,7 @@ saveButton.addEventListener("click", function () {
   if (phoneInput.value.length < 14) {
     phoneMessage.textContent = "Please enter all 10 digits.";
   } else {
+    phoneMessage.textContent = "";
     savedNumber = phoneInput.value;
     savedDisplay.textContent = savedNumber;
     location.hash = "#saved";
